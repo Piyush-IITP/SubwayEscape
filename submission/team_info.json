@@ -1,9 +1,9 @@
 {
-  "team_name": "YOUR TEAM NAME",
-  "team_id": "FILL IN THE ID GIVEN BY THE ORGANISERS",
+  "team_name": "Coder",
+  "team_id": "",
   "members": [
-    { "name": "Member 1 full name", "email": "member1@example.com" },
-    { "name": "optional", "email": "NA" }
+    { "name": "Piyush Kumar", "email": "piyushkumar12476@gmail.com" },
+    { "name": "Aayush Raj", "email": "raayushk807@gmail.com" }
   ],
   "language": "python",
   "entry_file": "my_bot.py",

@@ -7,12 +7,14 @@ import random
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'submission'))
 sys.path.insert(0, str(ROOT / 'practice_arena'))
-from my_bot import Bot, Budget, Forecast, Router, Topology, Tracker, action, hungarian, validate
+from my_bot import Bot, Budget, BudgetExpired, Forecast, Router, Topology, Tracker, action, hungarian, validate
 from practice_arena import PracticeArena, Node, Edge, Runner, Drop, Cop
+from decay_arena import DecayPracticeArena
 
 
 def world(here=20, bag=0., tick=0):
@@ -36,7 +38,7 @@ class BotTests(unittest.TestCase):
         return validate(state, Bot(**kwargs).decide(state))
 
     def test_weight_is_not_duration(self):
-        s = world(tick=295)
+        s = world(tick=294)  # five-action tour plus the requested one-tick buffer
         self.assertEqual(self.decide(s)[0], action(7, 'TRAVERSE', 30))
 
     def test_last_action_deposit(self):
@@ -213,7 +215,211 @@ class BotTests(unittest.TestCase):
 
     def test_long_route_uses_multisource_fallback(self):
         s = world(30, 100)
+        s['active_money_drops'] = []
         self.assertEqual(self.decide(s, horizon=2)[0], action(7, 'TRAVERSE', 20))
+
+    def test_tiny_safehouse_bag_can_rescue_expiring_drop(self):
+        s = world(10, 1)
+        s['graph_edges'].append({'from': 10, 'to': 30, 'base_weight': 200., 'current_weight': 200.})
+        s['active_money_drops'][0]['ttl_remaining'] = 2
+        self.assertEqual(self.decide(s)[0], action(7, 'TRAVERSE', 30))
+
+    def test_three_action_endgame_pickup_is_allowed(self):
+        s = world(30, 1, tick=297)
+        s['graph_edges'].append({'from': 10, 'to': 30, 'base_weight': 200., 'current_weight': 200.})
+        self.assertEqual(self.decide(s)[0], action(7, 'COLLECT'))
+
+    def test_only_long_tours_require_one_tick_endgame_buffer(self):
+        self.assertTrue(Bot.tour_fits(4, 4))
+        self.assertFalse(Bot.tour_fits(5, 5))
+        self.assertTrue(Bot.tour_fits(5, 6))
+
+    def test_full_now_can_target_pickup_after_capacity_decays(self):
+        s = world(30, 500)
+        s['graph_nodes'] += [{'id': 40, 'x': 300., 'y': 0., 'type': 'junction'},
+                             {'id': 50, 'x': 400., 'y': 0., 'type': 'junction'}]
+        s['graph_edges'] += [{'from': 30, 'to': 40, 'base_weight': 100., 'current_weight': 100.},
+                             {'from': 40, 'to': 50, 'base_weight': 100., 'current_weight': 100.}]
+        s['my_runners'][0].update(current_node=50, x=400.)
+        s['active_money_drops'][0]['leak_lambda'] = .001
+        tracker = Tracker()
+        tracker.carry_decay_observed = True
+        tracker.rates[7] = .5
+        with mock.patch('my_bot.Tracker', return_value=tracker):
+            bot = Bot(chain=False)
+            result = bot.decide(s)
+        self.assertEqual(result[0], action(7, 'TRAVERSE', 40))
+        self.assertEqual(bot.last_diagnostics['assignments'][7][0], 30)
+
+    def test_timeout_during_chains_keeps_single_drop_incumbent(self):
+        class Interrupted(Bot):
+            def evaluate_chains(self, *args):
+                raise BudgetExpired()
+        s = world()
+        bot = Interrupted()
+        self.assertEqual(bot.decide(s), self.decide(s, chain=False))
+        self.assertEqual(bot.last_diagnostics['incumbent_stage'], 'single')
+        self.assertTrue(bot.last_diagnostics['fallback'])
+
+    def test_timeout_during_chain_assignment_keeps_disjoint_incumbent(self):
+        class Interrupted(Bot):
+            calls = 0
+            def assign_actions(self, *args):
+                self.calls += 1
+                if self.calls == 2:
+                    raise BudgetExpired()
+                return super().assign_actions(*args)
+        s = world()
+        s['my_runners'].append(dict(s['my_runners'][0], id=8))
+        bot = Interrupted()
+        result = bot.decide(s)
+        self.assertEqual(result, self.decide(s, chain=False))
+        self.assertEqual(bot.last_diagnostics['incumbent_stage'], 'single')
+        self.assertEqual(len({a['runner_id'] for a in result}), 2)
+
+    def test_profitable_return_can_extend_past_forecast_horizon(self):
+        s = world()
+        bot = Bot(horizon=3, chain=False)
+        self.assertEqual(bot.decide(s)[0], action(7, 'TRAVERSE', 30))
+        self.assertEqual(bot.last_diagnostics['assignments'][7][0], 30)
+
+    def test_default_horizon_allows_seventeen_action_bank_tour(self):
+        s = world()
+        s['graph_nodes'] = [{'id': i, 'x': i*30., 'y': 0.,
+                             'type': 'safehouse' if i == 0 else 'money_spot' if i == 12 else 'junction'}
+                            for i in range(13)]
+        s['graph_edges'] = [{'from': i, 'to': i+1, 'base_weight': 30., 'current_weight': 30.}
+                            for i in range(12)]
+        s['my_runners'][0].update(current_node=9, x=270., y=0.)
+        s['active_money_drops'][0].update(node_id=12, target_safehouse_node=0, ttl_remaining=100)
+        bot = Bot(chain=False)
+        self.assertEqual(bot.decide(s)[0], action(7, 'TRAVERSE', 10))
+        self.assertEqual(bot.last_diagnostics['assignments'][7][0], 12)
+
+    def test_static_tail_uses_hops_not_weighted_cost(self):
+        s = world()
+        budget = Budget()
+        g = Topology(s, budget)
+        f = Forecast(g, s, Tracker(), 2, 3., budget)
+        router = Router(g, f, budget)
+        router.safe_dist[g.index[30]] = 1000.  # risk-cost units are not action ticks
+        self.assertEqual(router.bank_route(2, g.index[30])[1], 3)
+
+    def test_static_tail_does_not_override_a_known_future_block(self):
+        s = world()
+        budget = Budget()
+        g = Topology(s, budget)
+        f = Forecast(g, s, Tracker(), 8, 3., budget)
+        for row in f.open_edges[1:]:
+            row[0] = False
+        router = Router(g, f, budget)
+        self.assertEqual(router.bank_route(1, g.index[30])[0], math.inf)
+
+    def test_static_tail_checks_the_forecasted_prefix(self):
+        s = world()
+        budget = Budget()
+        g = Topology(s, budget)
+        f = Forecast(g, s, Tracker(), 2, 3., budget)
+        f.open_edges[1][1] = False
+        router = Router(g, f, budget)
+        self.assertEqual(router.bank_route(1, g.index[30])[0], math.inf)
+
+    def test_tail_still_requires_final_deposit_before_deadline(self):
+        s = world(tick=296)  # return tour needs five actions plus a buffer
+        self.assertEqual(self.decide(s, horizon=3)[0]['action'], 'HOLD')
+
+    def test_mixed_lots_forecast_exact_sum_and_reconcile(self):
+        s = world(bag=200)
+        g, tracker = Topology(s, Budget()), Tracker()
+        tracker.observe(s, g)
+        tracker.carry_decay_observed = True
+        tracker.lots[7] = [(100., 0.), (100., .1)]
+        tracker.remember(s['my_runners'], [action(7)])
+        s['tick'] += 1
+        s['my_runners'][0]['carrying_loot'] = 100+100*math.exp(-.1)
+        tracker.observe(s, g)
+        self.assertEqual(len(tracker.lots[7]), 2)
+        self.assertAlmostEqual(sum(q for q, _ in tracker.lots[7]), s['my_runners'][0]['carrying_loot'])
+        self.assertAlmostEqual(tracker.inventory_value(7, s['my_runners'][0]['carrying_loot'], 9),
+                               100+100*math.exp(-1))
+
+    def test_vanished_contested_drop_without_balance_gain_adds_no_lot(self):
+        s = world(30, 100)
+        tracker = Tracker()
+        tracker.carry_decay_observed = True
+        tracker.rates[7] = .02
+        g = Topology(s, Budget())
+        tracker.observe(s, g)
+        tracker.remember(s['my_runners'], [action(7, 'COLLECT')])
+        s['tick'] += 1
+        s['active_money_drops'] = []
+        s['my_runners'][0]['carrying_loot'] = 100*math.exp(-.02)
+        tracker.observe(s, g)
+        self.assertNotIn(7, tracker.confirmed_collections)
+        self.assertEqual(len(tracker.lots[7]), 1)
+        self.assertAlmostEqual(tracker.rates[7], .02)
+
+    def test_successful_pickup_can_be_smaller_than_total_bag_decay(self):
+        s = world(30, 490)
+        s['active_money_drops'][0]['leak_lambda'] = .02
+        tracker = Tracker()
+        tracker.carry_decay_observed = True
+        tracker.rates[7] = .1
+        g = Topology(s, Budget())
+        tracker.observe(s, g)
+        tracker.remember(s['my_runners'], [action(7, 'COLLECT')])
+        s['tick'] += 1
+        s['active_money_drops'] = []
+        s['my_runners'][0]['carrying_loot'] = 490*math.exp(-.1)+10*math.exp(-.02)
+        tracker.observe(s, g)
+        self.assertLess(s['my_runners'][0]['carrying_loot'], 490)
+        self.assertIn(7, tracker.confirmed_collections)
+        self.assertEqual(len(tracker.lots[7]), 2)
+
+    def test_deposit_and_capture_clear_lots(self):
+        for kind in ('DEPOSIT', 'HOLD'):
+            s = world(10, 100)
+            tracker = Tracker()
+            tracker.carry_decay_observed = True
+            g = Topology(s, Budget())
+            tracker.observe(s, g)
+            tracker.remember(s['my_runners'], [action(7, kind)])
+            s['tick'] += 1
+            s['my_runners'][0].update(carrying_loot=0., status='STUNNED' if kind == 'HOLD' else 'ACTIVE')
+            tracker.observe(s, g)
+            self.assertNotIn(7, tracker.lots)
+
+    def test_compatibility_launcher_uses_the_canonical_bot(self):
+        import Coder
+        self.assertIs(Coder.Bot, Bot)
+        data = json.loads((ROOT/'submission/team_info.json').read_text())
+        self.assertEqual(data['entry_file'], 'my_bot.py')
+
+    def test_immediate_deposit_score_has_zero_decay_exposure(self):
+        s = world(10, 100)
+        tracker = Tracker()
+        tracker.carry_decay_observed = True
+        tracker.rates[7] = .2
+        matrices = []
+        def record(rewards, budget=None):
+            matrices.append(copy.deepcopy(rewards))
+            return hungarian(rewards, budget)
+        with mock.patch('my_bot.Tracker', return_value=tracker), mock.patch('my_bot.hungarian', side_effect=record):
+            Bot(chain=False).decide(s)
+        self.assertAlmostEqual(matrices[0][0][-1], 100.)
+
+    def test_collect_move_move_deposit_prices_three_decay_applications(self):
+        s = world(30)
+        s['active_money_drops'][0].update(current_value=200., leak_lambda=.2)
+        tracker = Tracker()
+        tracker.carry_decay_observed = True
+        matrices = []
+        def record(rewards, budget=None):
+            matrices.append(copy.deepcopy(rewards))
+            return hungarian(rewards, budget)
+        with mock.patch('my_bot.Tracker', return_value=tracker), mock.patch('my_bot.hungarian', side_effect=record):
+            Bot(chain=False).decide(s)
+        self.assertAlmostEqual(matrices[0][0][0], 200*math.exp(-.2*3)/4)
 
     def test_unknown_closed_track_stays_closed(self):
         s = world()
@@ -324,6 +530,60 @@ class PracticeOracleTests(unittest.TestCase):
         self.assertEqual(a.runners[1].status, 'STUNNED')
         a.step()
         self.assertEqual(a.runners[1].status, 'ACTIVE')
+
+
+class DecayHarnessTests(unittest.TestCase):
+    @staticmethod
+    def arena(rate, mode='global'):
+        a = DecayPracticeArena([['unused']], seed=1, carry_lambda=rate, carry_mode=mode)
+        a.nodes = {1: Node(1, 0, 0, 'safehouse'), 2: Node(2, 100, 0, 'junction'),
+                   3: Node(3, 200, 0, 'money_spot')}
+        a.edges = [Edge(1, 2, 100, 100), Edge(2, 3, 100, 100)]
+        a.runners = {1: Runner(1, 2, 100, 0)}
+        a.cops = []
+        a.drops = [Drop(1, 3, 1, 200., .01, 30, 0)]
+        a._spawn_one_drop = lambda: False
+        return a
+
+    def test_bot_collects_and_banks_in_zero_and_positive_decay_engines(self):
+        for rate, mode in [(0., 'global'), (.02, 'global'), (.02, 'per-drop')]:
+            with self.subTest(rate=rate, mode=mode):
+                a, bot = self.arena(rate, mode), Bot()
+                class LocalProcess:
+                    alive = True
+                    def ask(self, payload):
+                        state = json.loads(payload)
+                        return json.dumps({'runner_actions': validate(state, bot.decide(state))}), 0.
+                a.bots = {1: LocalProcess()}
+                for _ in range(8):
+                    a.step()
+                carry_rate = rate if mode == 'global' else .01
+                self.assertAlmostEqual(a.stats[1].score, 200*math.exp(-.01)*math.exp(-carry_rate*3))
+                self.assertEqual(a.runners[1].loot, 0.)
+                self.assertEqual(a.stats[1].invalid_actions, 0)
+                self.assertEqual(a.stats[1].misses, 0)
+                self.assertEqual(bot.tracker.carry_decay_observed, carry_rate > 0)
+
+    def test_deposit_precedes_decay(self):
+        a = self.arena(.2)
+        a.runners[1] = Runner(1, 1, 0, 0, loot=100.)
+        class LocalProcess:
+            alive = True
+            def ask(self, payload):
+                return json.dumps({'runner_actions': [action(1, 'DEPOSIT')]}), 0.
+        a.bots = {1: LocalProcess()}
+        a.step()
+        self.assertEqual(a.stats[1].score, 100.)
+        self.assertEqual(a.carry_loss.get(1, 0.), 0.)
+
+    def test_per_drop_engine_decays_mixed_lots_independently(self):
+        a = self.arena(.01, 'per-drop')
+        a.runners[1] = Runner(1, 3, 200, 0, loot=400.)
+        a.drops[0].leak = .1
+        a._apply_action(a.runners[1], a.stats[1], action(1, 'COLLECT'))
+        a.step()
+        self.assertAlmostEqual(a.runners[1].loot, 400*math.exp(-.01)+100*math.exp(-.1))
+        self.assertEqual(len(a.inventory_lots[1]), 2)
 
 
 if __name__ == '__main__':

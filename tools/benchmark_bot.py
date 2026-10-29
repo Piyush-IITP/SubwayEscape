@@ -18,7 +18,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'practice_arena'))
 sys.path.insert(0, str(ROOT / 'submission'))
 from practice_arena import PracticeArena, BotProcess
+from decay_arena import DecayPracticeArena
 from my_bot import Bot, validate
+
+CHAMPION_SOURCE = ROOT / 'submission/my_bot.py'
 
 spec = importlib.util.spec_from_file_location('baseline', ROOT / 'sample_bot/python/basic_bot.py')
 baseline = importlib.util.module_from_spec(spec)
@@ -47,11 +50,13 @@ class LocalProcess:
         pass
 
 
-def match(seed, config, reverse=False, solo=False, process=False, label='default'):
+def match(seed, config, reverse=False, solo=False, process=False, label='default',
+          carry_decay=0., carry_mode='global'):
     names = ['champion'] if solo else (['baseline', 'champion'] if reverse else ['champion', 'baseline'])
-    commands = [[sys.executable, str(ROOT / ('submission/my_bot.py' if name == 'champion'
-                                             else 'sample_bot/python/basic_bot.py'))] for name in names]
-    arena = PracticeArena(commands, seed=seed)
+    commands = [[sys.executable, str(CHAMPION_SOURCE if name == 'champion'
+                                   else ROOT/'sample_bot/python/basic_bot.py')] for name in names]
+    arena = (DecayPracticeArena(commands, seed=seed, carry_lambda=carry_decay, carry_mode=carry_mode)
+             if carry_decay or carry_mode == 'per-drop' else PracticeArena(commands, seed=seed))
     logs = ROOT / 'benchmarks/logs' / label
     logs.mkdir(parents=True, exist_ok=True)
     times = {i: [] for i in arena.runners}
@@ -90,6 +95,7 @@ def match(seed, config, reverse=False, solo=False, process=False, label='default
                   stunned_ticks=stunned[i], avg_ms=statistics.mean(times[i]),
                   p95_ms=sorted(times[i])[284],
                   invalid_events=invalid_events[i],
+                  carry_loss=getattr(arena, 'carry_loss', {}).get(i, 0.),
                   watchdog_fallbacks=getattr(arena.bots[i], 'fallbacks', None))
         records.append(st)
     return records
@@ -100,7 +106,7 @@ def summarize(records):
     for name in sorted({r['name'] for r in records}):
         rows = [r for r in records if r['name'] == name]
         result[name] = {'matches': len(rows)}
-        for key in ('score', 'captures', 'stunned_ticks', 'unbanked', 'invalid_actions', 'misses', 'avg_ms', 'p95_ms'):
+        for key in ('score', 'captures', 'stunned_ticks', 'unbanked', 'invalid_actions', 'misses', 'avg_ms', 'p95_ms', 'carry_loss'):
             result[name][key] = statistics.mean(r[key] for r in rows)
         result[name]['max_ms'] = max(r['max_response_ms'] for r in rows)
         result[name]['disqualifications'] = sum(r['disqualified'] for r in rows)
@@ -119,6 +125,7 @@ def summarize(records):
 
 
 def main():
+    global Bot, validate, CHAMPION_SOURCE
     parser = argparse.ArgumentParser()
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--runs', type=int, default=10)
@@ -126,7 +133,18 @@ def main():
     parser.add_argument('--solo', action='store_true')
     parser.add_argument('--sweep', action='store_true')
     parser.add_argument('--output', default='benchmarks/results.json')
+    parser.add_argument('--carry-decay', type=float, default=0., help='global carried rate; default 0 keeps stock arena')
+    parser.add_argument('--carry-mode', choices=['global', 'per-drop'], default='global')
+    parser.add_argument('--champion', default='submission/my_bot.py', help='source file to compare with the baseline')
     args = parser.parse_args()
+    if args.carry_decay < 0:
+        parser.error('--carry-decay must be nonnegative')
+    CHAMPION_SOURCE = (ROOT/args.champion).resolve()
+    if CHAMPION_SOURCE != (ROOT/'submission/my_bot.py').resolve():
+        champion_spec = importlib.util.spec_from_file_location('champion_under_test', CHAMPION_SOURCE)
+        champion_module = importlib.util.module_from_spec(champion_spec)
+        champion_spec.loader.exec_module(champion_module)
+        Bot, validate = champion_module.Bot, champion_module.validate
     configs = {'default': {}}
     if args.sweep:
         if args.process:
@@ -137,7 +155,9 @@ def main():
                    'h28_r6': {'horizon': 28, 'risk': 6.},
                    'h24_nochain': {'horizon': 24, 'risk': 3., 'chain': False}}
     report = {'mode': 'subprocess' if args.process else 'in-process', 'solo': args.solo,
-              'source_sha256': hashlib.sha256((ROOT/'submission/my_bot.py').read_bytes()).hexdigest(),
+              'source_sha256': hashlib.sha256(CHAMPION_SOURCE.read_bytes()).hexdigest(),
+              'champion_source': str(CHAMPION_SOURCE.relative_to(ROOT)),
+              'carry_decay': args.carry_decay, 'carry_mode': args.carry_mode,
               'python_version': sys.version, 'platform': sys.platform,
               'ticks': 300, 'configs': {}}
     output = ROOT / args.output
@@ -146,7 +166,8 @@ def main():
         records = []
         for seed in range(args.seed, args.seed+args.runs):
             for reverse in ([False] if args.solo else [False, True]):
-                rows = match(seed, config, reverse, args.solo, args.process, label)
+                rows = match(seed, config, reverse, args.solo, args.process, label,
+                             args.carry_decay, args.carry_mode)
                 records.extend(rows)
                 print('%s seed=%s reverse=%s %s' % (label, seed, reverse,
                       ', '.join('%s=%.0f' % (r['name'], r['score']) for r in rows)), flush=True)

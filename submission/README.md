@@ -2,6 +2,10 @@
 
 This is the only folder you hand in. Everything the organisers need from you lives here.
 
+The completed bot is `my_bot.py`, matching `team_info.json`. `Coder.py` is an
+optional compatibility launcher that imports `my_bot.py`; it contains no separate
+strategy. The required runtime source remains the standalone `my_bot.py`.
+
 ## What goes in this folder
 
 | File | What it is |

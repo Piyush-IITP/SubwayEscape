@@ -1,0 +1,1627 @@
+{
+  "mode": "subprocess",
+  "solo": false,
+  "source_sha256": "f24d6d5a78bc61c08077892936e12d4a8ec72662ed5a72dcffade127f49561ec",
+  "champion_source": "submission\\my_bot.py",
+  "carry_decay": 0.0,
+  "carry_mode": "global",
+  "python_version": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "win32",
+  "ticks": 300,
+  "configs": {
+    "default": {
+      "parameters": {},
+      "summary": {
+        "baseline": {
+          "matches": 20,
+          "score": 16763.605832175166,
+          "captures": 0.4,
+          "stunned_ticks": 4.7,
+          "unbanked": 277.0246232145389,
+          "invalid_actions": 1.7,
+          "misses": 0,
+          "avg_ms": 1.0540327628453572,
+          "p95_ms": 1.3003110885620117,
+          "carry_loss": 0.0,
+          "max_ms": 103.45649719238281,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 20,
+          "score": 19488.330575070682,
+          "captures": 0,
+          "stunned_ticks": 0,
+          "unbanked": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "avg_ms": 25.590770204861958,
+          "p95_ms": 32.95464515686035,
+          "carry_loss": 0.0,
+          "max_ms": 147.92990684509277,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 16,
+          "ties": 0,
+          "matches": 20,
+          "mean_margin": 2724.7247428955156
+        }
+      },
+      "matches": [
+        {
+          "score": 15814.98097614127,
+          "collections": 43,
+          "collected_value": 15814.98097614127,
+          "deposits": 39,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7803.831577301025,
+          "max_response_ms": 137.49361038208008,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 101,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 26.01277192433675,
+          "p95_ms": 33.194541931152344,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 10198.634521945572,
+          "collections": 36,
+          "collected_value": 11200.54462102882,
+          "deposits": 22,
+          "captures": 2,
+          "loot_lost": 679.2706496097059,
+          "invalid_actions": 3,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 285.41111946105957,
+          "max_response_ms": 1.9657611846923828,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 101,
+          "seat": 2,
+          "unbanked": 322.63944947353826,
+          "stunned_ticks": 28,
+          "avg_ms": 0.9513703982035319,
+          "p95_ms": 1.4214515686035156,
+          "invalid_events": [
+            {
+              "tick": 1,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 100,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 293,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 13232.66242416626,
+          "collections": 42,
+          "collected_value": 13732.66242416626,
+          "deposits": 29,
+          "captures": 1,
+          "loot_lost": 500.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 363.5404109954834,
+          "max_response_ms": 89.78462219238281,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 101,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 12,
+          "avg_ms": 1.2118013699849446,
+          "p95_ms": 1.3153553009033203,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 15376.53301666887,
+          "collections": 38,
+          "collected_value": 15376.53301666887,
+          "deposits": 35,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 6,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7645.603656768799,
+          "max_response_ms": 43.24674606323242,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 101,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 25.485345522562664,
+          "p95_ms": 33.571481704711914,
+          "invalid_events": [
+            {
+              "tick": 1,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 47,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 79,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 186,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 187,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 247,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 25495.067499478704,
+          "collections": 61,
+          "collected_value": 25495.067499478704,
+          "deposits": 57,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8182.626485824585,
+          "max_response_ms": 134.7353458404541,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 102,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 27.275421619415283,
+          "p95_ms": 36.27586364746094,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 15958.778929635746,
+          "collections": 52,
+          "collected_value": 16458.778929635744,
+          "deposits": 33,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 11,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 293.1668758392334,
+          "max_response_ms": 2.140522003173828,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 102,
+          "seat": 2,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 0.9772229194641113,
+          "p95_ms": 1.3680458068847656,
+          "invalid_events": [
+            {
+              "tick": 97,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 164,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 186,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 212,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 220,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 226,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 230,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 246,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 256,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 261,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 273,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 25201.913793403455,
+          "collections": 71,
+          "collected_value": 25515.248690722914,
+          "deposits": 53,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 383.43095779418945,
+          "max_response_ms": 103.45649719238281,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 102,
+          "seat": 1,
+          "unbanked": 313.33489731945883,
+          "stunned_ticks": 0,
+          "avg_ms": 1.278103192647298,
+          "p95_ms": 1.3630390167236328,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 21758.671597238048,
+          "collections": 51,
+          "collected_value": 21758.671597238048,
+          "deposits": 50,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 10,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7786.8332862854,
+          "max_response_ms": 45.08566856384277,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 102,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 25.956110954284668,
+          "p95_ms": 33.425092697143555,
+          "invalid_events": [
+            {
+              "tick": 49,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 96,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 108,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 138,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 142,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 173,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 177,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 178,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 238,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 244,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19382.22182388027,
+          "collections": 53,
+          "collected_value": 19382.221823880267,
+          "deposits": 47,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7997.713804244995,
+          "max_response_ms": 147.92990684509277,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 103,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 26.659046014149983,
+          "p95_ms": 34.32297706604004,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19387.342753014687,
+          "collections": 55,
+          "collected_value": 19887.34275301469,
+          "deposits": 40,
+          "captures": 1,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 283.45346450805664,
+          "max_response_ms": 1.8725395202636719,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 103,
+          "seat": 2,
+          "unbanked": 500.0,
+          "stunned_ticks": 13,
+          "avg_ms": 0.9448448816935221,
+          "p95_ms": 1.3446807861328125,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19203.68905692966,
+          "collections": 65,
+          "collected_value": 19703.689056929656,
+          "deposits": 40,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 393.15104484558105,
+          "max_response_ms": 93.98627281188965,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 103,
+          "seat": 1,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 1.3105034828186035,
+          "p95_ms": 1.567840576171875,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 22336.796380040356,
+          "collections": 53,
+          "collected_value": 22336.796380040356,
+          "deposits": 51,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8106.63628578186,
+          "max_response_ms": 49.74246025085449,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 103,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 27.0221209526062,
+          "p95_ms": 34.96193885803223,
+          "invalid_events": [
+            {
+              "tick": 168,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 244,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19030.24509958761,
+          "collections": 48,
+          "collected_value": 19030.245099587613,
+          "deposits": 41,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8090.095996856689,
+          "max_response_ms": 129.1489601135254,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 104,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 26.966986656188965,
+          "p95_ms": 35.78376770019531,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 15114.922391287408,
+          "collections": 49,
+          "collected_value": 15614.922391287406,
+          "deposits": 31,
+          "captures": 1,
+          "loot_lost": 500.0,
+          "invalid_actions": 4,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 278.7609100341797,
+          "max_response_ms": 1.7075538635253906,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 104,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 14,
+          "avg_ms": 0.9292030334472656,
+          "p95_ms": 1.3592243194580078,
+          "invalid_events": [
+            {
+              "tick": 88,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 157,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 163,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 267,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 17619.223373823123,
+          "collections": 55,
+          "collected_value": 18025.95896361665,
+          "deposits": 36,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 349.8365879058838,
+          "max_response_ms": 88.36746215820312,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 104,
+          "seat": 1,
+          "unbanked": 406.73558979352174,
+          "stunned_ticks": 0,
+          "avg_ms": 1.1661219596862793,
+          "p95_ms": 1.2595653533935547,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19954.229850718777,
+          "collections": 49,
+          "collected_value": 19954.229850718777,
+          "deposits": 43,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 1,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7565.500974655151,
+          "max_response_ms": 39.68167304992676,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 104,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 25.218336582183838,
+          "p95_ms": 32.6230525970459,
+          "invalid_events": [
+            {
+              "tick": 282,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 16381.60156030886,
+          "collections": 43,
+          "collected_value": 16381.60156030886,
+          "deposits": 39,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7523.148775100708,
+          "max_response_ms": 113.86609077453613,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 105,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 25.077162583669026,
+          "p95_ms": 31.183242797851562,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 12739.503529546082,
+          "collections": 45,
+          "collected_value": 13239.503529546082,
+          "deposits": 28,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 269.29187774658203,
+          "max_response_ms": 1.9240379333496094,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 105,
+          "seat": 2,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 0.8976395924886068,
+          "p95_ms": 1.2629032135009766,
+          "invalid_events": [
+            {
+              "tick": 84,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 159,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 15748.90005144699,
+          "collections": 48,
+          "collected_value": 15748.90005144699,
+          "deposits": 32,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 372.316837310791,
+          "max_response_ms": 86.16256713867188,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 105,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 1.2410561243693035,
+          "p95_ms": 1.463174819946289,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 13974.505816493367,
+          "collections": 37,
+          "collected_value": 13974.505816493367,
+          "deposits": 33,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 3,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8143.300533294678,
+          "max_response_ms": 41.2752628326416,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 105,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 27.144335110982258,
+          "p95_ms": 34.91950035095215,
+          "invalid_events": [
+            {
+              "tick": 28,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 68,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 185,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 20034.897550303358,
+          "collections": 49,
+          "collected_value": 20034.897550303358,
+          "deposits": 45,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7269.923448562622,
+          "max_response_ms": 115.1275634765625,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 106,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 24.233078161875408,
+          "p95_ms": 30.571460723876953,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 14358.99854618839,
+          "collections": 52,
+          "collected_value": 14858.998546188388,
+          "deposits": 30,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 269.0448760986328,
+          "max_response_ms": 1.9502639770507812,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 106,
+          "seat": 2,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 0.8968162536621094,
+          "p95_ms": 1.260519027709961,
+          "invalid_events": [
+            {
+              "tick": 38,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 193,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 17388.93721899577,
+          "collections": 59,
+          "collected_value": 17388.937218995772,
+          "deposits": 36,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 337.9349708557129,
+          "max_response_ms": 81.91466331481934,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 106,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 1.1264499028523762,
+          "p95_ms": 1.1970996856689453,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 18971.207019691297,
+          "collections": 51,
+          "collected_value": 18971.207019691297,
+          "deposits": 45,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 10,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7012.529134750366,
+          "max_response_ms": 36.75055503845215,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 106,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 23.375097115834553,
+          "p95_ms": 30.509471893310547,
+          "invalid_events": [
+            {
+              "tick": 175,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 226,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 227,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 231,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 234,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 261,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 266,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 267,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 274,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 282,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 22750.378519837308,
+          "collections": 57,
+          "collected_value": 22750.378519837308,
+          "deposits": 54,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8117.421388626099,
+          "max_response_ms": 129.9130916595459,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 107,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 27.05807129542033,
+          "p95_ms": 33.38170051574707,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19848.67331972378,
+          "collections": 58,
+          "collected_value": 20082.60602169205,
+          "deposits": 45,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 6,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 276.22056007385254,
+          "max_response_ms": 1.6407966613769531,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 107,
+          "seat": 2,
+          "unbanked": 233.93270196826595,
+          "stunned_ticks": 0,
+          "avg_ms": 0.9207352002461752,
+          "p95_ms": 1.318216323852539,
+          "invalid_events": [
+            {
+              "tick": 47,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 56,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 60,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 85,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 89,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 296,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 20236.458417125268,
+          "collections": 58,
+          "collected_value": 20736.458417125265,
+          "deposits": 46,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 378.9517879486084,
+          "max_response_ms": 99.01595115661621,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 107,
+          "seat": 1,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 1.2631726264953613,
+          "p95_ms": 1.322031021118164,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 23811.147559610643,
+          "collections": 60,
+          "collected_value": 23811.147559610643,
+          "deposits": 56,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 3,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8143.835783004761,
+          "max_response_ms": 47.6529598236084,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 107,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 27.146119276682537,
+          "p95_ms": 36.264896392822266,
+          "invalid_events": [
+            {
+              "tick": 61,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 71,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 273,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 20721.263242830642,
+          "collections": 53,
+          "collected_value": 20721.263242830642,
+          "deposits": 47,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 8053.947925567627,
+          "max_response_ms": 125.17857551574707,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 108,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 26.846493085225422,
+          "p95_ms": 33.43033790588379,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 16134.135257982163,
+          "collections": 46,
+          "collected_value": 16134.135257982163,
+          "deposits": 35,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 3,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 290.2712821960449,
+          "max_response_ms": 2.546548843383789,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 108,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 0.967570940653483,
+          "p95_ms": 1.363515853881836,
+          "invalid_events": [
+            {
+              "tick": 2,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 21,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 55,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 18164.490995135347,
+          "collections": 57,
+          "collected_value": 18164.490995135347,
+          "deposits": 37,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 323.6687183380127,
+          "max_response_ms": 81.21204376220703,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 108,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 1.0788957277933757,
+          "p95_ms": 1.1525154113769531,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 21417.627567575524,
+          "collections": 52,
+          "collected_value": 21417.627567575524,
+          "deposits": 48,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7098.670721054077,
+          "max_response_ms": 34.76214408874512,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 108,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 23.662235736846924,
+          "p95_ms": 30.362367630004883,
+          "invalid_events": [
+            {
+              "tick": 2,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 32,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 19198.850706895882,
+          "collections": 50,
+          "collected_value": 19198.85070689588,
+          "deposits": 45,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7515.656232833862,
+          "max_response_ms": 107.55062103271484,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 109,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 25.05218744277954,
+          "p95_ms": 32.28282928466797,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 14987.95511346961,
+          "collections": 44,
+          "collected_value": 14987.95511346961,
+          "deposits": 31,
+          "captures": 1,
+          "loot_lost": 0.0,
+          "invalid_actions": 1,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 262.3891830444336,
+          "max_response_ms": 1.8792152404785156,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 109,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 7,
+          "avg_ms": 0.8746306101481119,
+          "p95_ms": 1.2009143829345703,
+          "invalid_events": [
+            {
+              "tick": 273,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 17524.578304949224,
+          "collections": 56,
+          "collected_value": 18024.578304949224,
+          "deposits": 37,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 330.7914733886719,
+          "max_response_ms": 86.05623245239258,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 109,
+          "seat": 1,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 1.1026382446289062,
+          "p95_ms": 1.1599063873291016,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 18652.14246451914,
+          "collections": 50,
+          "collected_value": 18652.14246451914,
+          "deposits": 43,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7394.892692565918,
+          "max_response_ms": 40.5726432800293,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 109,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 24.64964230855306,
+          "p95_ms": 31.877994537353516,
+          "invalid_events": [
+            {
+              "tick": 93,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 105,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 16939.326950084178,
+          "collections": 45,
+          "collected_value": 16939.326950084174,
+          "deposits": 36,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 6989.113330841064,
+          "max_response_ms": 128.20792198181152,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 110,
+          "seat": 1,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 23.297044436136883,
+          "p95_ms": 29.75940704345703,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 17334.277975233803,
+          "collections": 54,
+          "collected_value": 17834.277975233796,
+          "deposits": 39,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 2,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 252.42042541503906,
+          "max_response_ms": 3.7946701049804688,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 110,
+          "seat": 2,
+          "unbanked": 500.0,
+          "stunned_ticks": 0,
+          "avg_ms": 0.8414014180501302,
+          "p95_ms": 1.1744499206542969,
+          "invalid_events": [
+            {
+              "tick": 116,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            },
+            {
+              "tick": 130,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 14888.040669500995,
+          "collections": 52,
+          "collected_value": 16151.890495236988,
+          "deposits": 33,
+          "captures": 2,
+          "loot_lost": 1000.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 330.1432132720947,
+          "max_response_ms": 90.67535400390625,
+          "answered_ticks": 300,
+          "name": "baseline",
+          "seed": 110,
+          "seat": 1,
+          "unbanked": 263.84982573599353,
+          "stunned_ticks": 20,
+          "avg_ms": 1.1004773775736492,
+          "p95_ms": 1.1317729949951172,
+          "invalid_events": [],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        },
+        {
+          "score": 17764.916299509536,
+          "collections": 43,
+          "collected_value": 17764.916299509536,
+          "deposits": 40,
+          "captures": 0,
+          "loot_lost": 0.0,
+          "invalid_actions": 1,
+          "misses": 0,
+          "disqualified": false,
+          "total_response_ms": 7103.339195251465,
+          "max_response_ms": 36.18168830871582,
+          "answered_ticks": 300,
+          "name": "champion",
+          "seed": 110,
+          "seat": 2,
+          "unbanked": 0.0,
+          "stunned_ticks": 0,
+          "avg_ms": 23.677797317504883,
+          "p95_ms": 30.39097785949707,
+          "invalid_events": [
+            {
+              "tick": 241,
+              "action": {
+                "runner_id": 2,
+                "action": "COLLECT"
+              },
+              "drop_present_when_applied": false
+            }
+          ],
+          "carry_loss": 0.0,
+          "watchdog_fallbacks": null
+        }
+      ]
+    }
+  }
+}

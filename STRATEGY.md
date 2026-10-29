@@ -1,5 +1,9 @@
 # Subway Escape: implementation strategy and evidence
 
+Latest scoped implementation: `submission/my_bot.py` is canonical; `Coder.py`
+imports it as a compatibility entry point. The low-risk roadmap upgrades and
+zero/global/per-drop decay verification are recorded in `benchmarks/roi/REPORT.md`.
+
 Ground truth inspected on 2026-10-28; improvement review on 2026-10-29. The original supplied blueprint is preserved
 in `docs/original_master_strategy.md`. The official statement was read from
 `C:/Users/Piyush Kumar/Downloads/AIhack.pdf` (two pages).
@@ -155,10 +159,13 @@ the rate. In zero/unknown-decay mode, retain the original collection reset/relea
 policy: unconditional per-drop priors and preserving zero through every pickup
 regressed measured practice scores. See `benchmarks/review/REVIEW.md`.
 
-The blueprint formula conservatively counts collection and deposit boundary decay:
-`V=M*exp(-lambda_d*a)*exp(-lambda_c*(1+b+1))`. The official ordering is unknown;
-this is a planning convention, not an extracted official formula. With measured
-lambda_c=0 it equals the practice engine value. Evaluate full existing bag decay,
+The implementation now uses the explicit experimental after-actions ordering:
+existing cash has `total_actions-1` carried decay applications before banking,
+and a lot collected at offset `a` has `total_actions-1-a`. DEPOSIT itself removes
+cash before leakage. The original blueprint's additional deposit decay was a
+conservative convention, not an extracted official formula. The hidden ordering
+still needs confirmation. With measured lambda_c=0 both conventions coincide.
+Evaluate full existing bag decay,
 capacity-limited additions and survival on both legs for each tour. Compare direct
 banking with single-drop and depth-2 tours. Positive marginal value is necessary
 for detours, but **not sufficient**: with lambda_c=0 it would otherwise justify
@@ -183,12 +190,17 @@ reserve a chain's second node too, resolving overlapping chain reservations befo
 emitting actions. No unseen opponent positions are invented.
 
 At endgame, prune any tour that cannot deposit before the final action and force
-banking when the direct route plus buffer approaches the remaining ticks. This
+banking when profitable alternatives cannot fit. Pickup tours longer than four
+actions reserve one extra tick; shorter tours can use all remaining actions.
+Safehouse and near-endgame location locks were removed so immediate banking
+competes with feasible pickup plans. Capacity is projected at pickup time. This
 minimizes stranded cash; zero stranded cash cannot be guaranteed if police block
 all exits, stun a loaded runner, or the hidden engine differs.
 
 Use a cooperative monotonic watchdog, reserve time for validation/serialization,
-and prepare legal fallback actions before expensive search. Python cannot promise
+and prepare legal fallback actions before expensive search. A complete validated
+single-drop Hungarian assignment becomes the incumbent before depth-2 search;
+chain or conflict-repair timeouts preserve it. Python cannot promise
 a hard wall-clock bound under OS pauses or unbounded input size; benchmark actual
 latency and avoid claiming absolute zero-crash/zero-timeout guarantees.
 
@@ -201,6 +213,9 @@ answer them. Until supplied, unsupported mid-edge observations should trigger a
 safe HOLD rather than fabricated movement fields.
 
 ## Implemented bot and measured results
+
+The entries below describe the earlier reviewed source. See
+`benchmarks/roi/REPORT.md` for the newest implementation and both decay modes.
 
 Current review: `benchmarks/review/REVIEW.md`. The retained changes raise mean
 competitive cash to 19,525.38 and solo cash to 18,607.62, but wins change from

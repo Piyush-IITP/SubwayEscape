@@ -1,0 +1,378 @@
+{
+  "before_sha256": "eaa2525e975e1c95e4b8f1b464d464961ac6b93ee3389670449d75d12b04d844",
+  "after_sha256": "12a91a4376b32956d8e4b0834e82cb52ad18397bb9ed299d95bf858b409b1705",
+  "comparisons": {
+    "zero_head": {
+      "before": {
+        "baseline": {
+          "matches": 20,
+          "score": 16876.505778775405,
+          "captures": 0.4,
+          "stunned_ticks": 4.7,
+          "unbanked": 261.07017591347693,
+          "invalid_actions": 1.75,
+          "misses": 0,
+          "avg_ms": 1.0519792636235554,
+          "p95_ms": 1.2243032455444336,
+          "carry_loss": 0.0,
+          "max_ms": 146.20232582092285,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 20,
+          "score": 19525.378029309148,
+          "captures": 0,
+          "stunned_ticks": 0,
+          "unbanked": 0.0,
+          "invalid_actions": 1.9,
+          "misses": 0,
+          "avg_ms": 25.680121262868244,
+          "p95_ms": 32.530081272125244,
+          "carry_loss": 0.0,
+          "max_ms": 142.57121086120605,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 17,
+          "ties": 0,
+          "matches": 20,
+          "mean_margin": 2648.8722505337423
+        },
+        "rejected_action_events": {
+          "COLLECT:drop_present=False": 38
+        }
+      },
+      "after": {
+        "baseline": {
+          "matches": 20,
+          "score": 16869.542560826143,
+          "captures": 0.4,
+          "stunned_ticks": 4.7,
+          "unbanked": 286.07017591347693,
+          "invalid_actions": 1.75,
+          "misses": 0,
+          "avg_ms": 1.1067663828531902,
+          "p95_ms": 1.336050033569336,
+          "carry_loss": 0.0,
+          "max_ms": 95.00360488891602,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 20,
+          "score": 19520.716392304384,
+          "captures": 0,
+          "stunned_ticks": 0,
+          "unbanked": 0.0,
+          "invalid_actions": 1.85,
+          "misses": 0,
+          "avg_ms": 27.800426522890728,
+          "p95_ms": 35.952961444854736,
+          "carry_loss": 0.0,
+          "max_ms": 132.17473030090332,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 16,
+          "ties": 0,
+          "matches": 20,
+          "mean_margin": 2651.1738314782433
+        },
+        "rejected_action_events": {
+          "COLLECT:drop_present=False": 37
+        }
+      },
+      "score_change_percent": -0.023874759288988745
+    },
+    "zero_solo": {
+      "before": {
+        "champion": {
+          "matches": 5,
+          "score": 18607.623993762445,
+          "captures": 0.2,
+          "stunned_ticks": 1.2,
+          "unbanked": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "avg_ms": 23.4516634667137,
+          "p95_ms": 28.368780005257577,
+          "carry_loss": 0.0,
+          "max_ms": 59.26470004487783,
+          "disqualifications": 0,
+          "watchdog_fallbacks": 0
+        },
+        "rejected_action_events": {}
+      },
+      "after": {
+        "champion": {
+          "matches": 5,
+          "score": 18607.623993762445,
+          "captures": 0.2,
+          "stunned_ticks": 1.2,
+          "unbanked": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "avg_ms": 29.853366066856932,
+          "p95_ms": 38.01741999341175,
+          "carry_loss": 0.0,
+          "max_ms": 61.53209996409714,
+          "disqualifications": 0,
+          "watchdog_fallbacks": 0
+        },
+        "rejected_action_events": {}
+      },
+      "score_change_percent": 0.0
+    },
+    "decay_head": {
+      "before": {
+        "baseline": {
+          "matches": 20,
+          "score": 14416.23447530683,
+          "captures": 0.35,
+          "stunned_ticks": 3.1,
+          "unbanked": 231.3296273959229,
+          "invalid_actions": 2.45,
+          "misses": 0,
+          "avg_ms": 1.0581121842066448,
+          "p95_ms": 1.3011693954467773,
+          "carry_loss": 1410.38469098156,
+          "max_ms": 103.61909866333008,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 20,
+          "score": 17859.137168950867,
+          "captures": 0.1,
+          "stunned_ticks": 0.85,
+          "unbanked": 0.0,
+          "invalid_actions": 1.9,
+          "misses": 0,
+          "avg_ms": 25.263744513193767,
+          "p95_ms": 32.76563882827759,
+          "carry_loss": 1048.3719277028213,
+          "max_ms": 138.8707160949707,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 19,
+          "ties": 0,
+          "matches": 20,
+          "mean_margin": 3442.902693644038
+        },
+        "rejected_action_events": {
+          "COLLECT:drop_present=False": 38
+        }
+      },
+      "after": {
+        "baseline": {
+          "matches": 20,
+          "score": 14935.734086015242,
+          "captures": 0.35,
+          "stunned_ticks": 2.95,
+          "unbanked": 193.3431306403592,
+          "invalid_actions": 2.1,
+          "misses": 0,
+          "avg_ms": 1.1220452388127644,
+          "p95_ms": 1.3379931449890137,
+          "carry_loss": 1408.1538026021756,
+          "max_ms": 136.74473762512207,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 20,
+          "score": 17685.634926364757,
+          "captures": 0.05,
+          "stunned_ticks": 0.3,
+          "unbanked": 0.0,
+          "invalid_actions": 2.1,
+          "misses": 0,
+          "avg_ms": 27.51973581314087,
+          "p95_ms": 35.69835424423218,
+          "carry_loss": 1040.923473292331,
+          "max_ms": 127.37751007080078,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 18,
+          "ties": 0,
+          "matches": 20,
+          "mean_margin": 2749.900840349517
+        },
+        "rejected_action_events": {
+          "COLLECT:drop_present=False": 42
+        }
+      },
+      "score_change_percent": -0.9715040594892477
+    },
+    "decay_solo": {
+      "before": {
+        "champion": {
+          "matches": 5,
+          "score": 17269.03686884092,
+          "captures": 0.4,
+          "stunned_ticks": 4.4,
+          "unbanked": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "avg_ms": 30.206692134107772,
+          "p95_ms": 38.276500010397285,
+          "carry_loss": 1078.6658201543773,
+          "max_ms": 103.0200999812223,
+          "disqualifications": 0,
+          "watchdog_fallbacks": 0
+        },
+        "rejected_action_events": {}
+      },
+      "after": {
+        "champion": {
+          "matches": 5,
+          "score": 17256.876427081475,
+          "captures": 0.2,
+          "stunned_ticks": 1.2,
+          "unbanked": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "avg_ms": 29.714459999192815,
+          "p95_ms": 38.246400002390146,
+          "carry_loss": 1060.8644470575662,
+          "max_ms": 76.85449998825788,
+          "disqualifications": 0,
+          "watchdog_fallbacks": 0
+        },
+        "rejected_action_events": {}
+      },
+      "score_change_percent": -0.07041760262489483
+    },
+    "lots_head": {
+      "before": {
+        "baseline": {
+          "matches": 10,
+          "score": 14442.14042467896,
+          "captures": 0.4,
+          "stunned_ticks": 3.3,
+          "unbanked": 374.53687927837046,
+          "invalid_actions": 2,
+          "misses": 0,
+          "avg_ms": 1.1079394817352295,
+          "p95_ms": 1.254868507385254,
+          "carry_loss": 880.2801348249652,
+          "max_ms": 88.98496627807617,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 10,
+          "score": 17826.791771500786,
+          "captures": 0,
+          "stunned_ticks": 0,
+          "unbanked": 0.0,
+          "invalid_actions": 1.9,
+          "misses": 0,
+          "avg_ms": 27.68287491798401,
+          "p95_ms": 36.19027137756348,
+          "carry_loss": 637.0940322067102,
+          "max_ms": 126.44362449645996,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 10,
+          "ties": 0,
+          "matches": 10,
+          "mean_margin": 3384.6513468218245
+        },
+        "rejected_action_events": {
+          "COLLECT:drop_present=False": 19
+        }
+      },
+      "after": {
+        "baseline": {
+          "matches": 10,
+          "score": 15532.993886274731,
+          "captures": 0.4,
+          "stunned_ticks": 2.9,
+          "unbanked": 242.91977019662477,
+          "invalid_actions": 1.9,
+          "misses": 0,
+          "avg_ms": 1.1509990692138672,
+          "p95_ms": 1.4107704162597656,
+          "carry_loss": 852.7412797167061,
+          "max_ms": 94.47407722473145,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "champion": {
+          "matches": 10,
+          "score": 17156.36710622703,
+          "captures": 0,
+          "stunned_ticks": 0,
+          "unbanked": 0.0,
+          "invalid_actions": 2.6,
+          "misses": 0,
+          "avg_ms": 27.389991680781048,
+          "p95_ms": 35.82563400268555,
+          "carry_loss": 633.0586932619154,
+          "max_ms": 115.00263214111328,
+          "disqualifications": 0,
+          "watchdog_fallbacks": null
+        },
+        "paired": {
+          "wins": 8,
+          "ties": 0,
+          "matches": 10,
+          "mean_margin": 1623.3732199522988
+        },
+        "rejected_action_events": {
+          "COLLECT:drop_present=False": 26
+        }
+      },
+      "score_change_percent": -3.7607701591351184
+    },
+    "lots_solo": {
+      "before": {
+        "champion": {
+          "matches": 5,
+          "score": 17725.068531674868,
+          "captures": 0.4,
+          "stunned_ticks": 4.4,
+          "unbanked": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "avg_ms": 28.372448199428618,
+          "p95_ms": 37.052620004396886,
+          "carry_loss": 610.2491391479887,
+          "max_ms": 46.32779996609315,
+          "disqualifications": 0,
+          "watchdog_fallbacks": 0
+        },
+        "rejected_action_events": {}
+      },
+      "after": {
+        "champion": {
+          "matches": 5,
+          "score": 17704.382121236158,
+          "captures": 0.2,
+          "stunned_ticks": 1.2,
+          "unbanked": 0.0,
+          "invalid_actions": 0,
+          "misses": 0,
+          "avg_ms": 28.860602198944736,
+          "p95_ms": 37.80881998827681,
+          "carry_loss": 630.6191786861519,
+          "max_ms": 45.35670002223924,
+          "disqualifications": 0,
+          "watchdog_fallbacks": 0
+        },
+        "rejected_action_events": {}
+      },
+      "score_change_percent": -0.1167070829754091
+    }
+  }
+}
